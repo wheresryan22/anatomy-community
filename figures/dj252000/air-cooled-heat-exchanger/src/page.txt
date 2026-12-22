@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Air cooled heat exchanger with split header</title>
+<meta name="claude:search" content="Interactive labelled cutaway of a forced-draft air cooled heat exchanger (fin-fan cooler) with a split header box. Animated arrows follow the process fluid from inlet nozzle to header, tubes, rear header and outlet nozzle. A slider changes inlet temperature and shows why a split header is needed. Light technical drawing with 19 numbered parts.">
+<style>/*ISO*/
+:root{color-scheme:light}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#1c2227;font:16px/1.5 Barlow,"Segoe UI",system-ui,sans-serif}
+.iso[data-theme="light"]{--anatomy-paper:#fff;--anatomy-hi:#3a444c;--anatomy-mid:#77828a;--anatomy-lo:#a3adb3;--anatomy-faint:#cdd4d8;--anatomy-shade-0:#c3ccd1;--anatomy-shade-1:#d2dadd;--anatomy-shade-2:#e0e6e8;--anatomy-shade-3:#ecf0f1;--anatomy-top:#f8fafa}
+main{max-width:1240px;margin:auto;padding:28px 20px 48px}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0 0 8px;font-weight:700}h2{font-size:26px;line-height:1.1;margin:0 0 14px}
+.lede{max-width:68ch;margin:0 0 12px}
+#fig{overflow-x:auto}#fig svg{min-width:900px}
+.cut{fill:#4b5861;stroke:#2a333a;stroke-width:.5}.fincut{fill:none;stroke:#4b5861;stroke-width:1}.finback{fill:#dfe5e8}.fin{fill:none;stroke:#8d989f;stroke-width:.6}
+.deep{fill:#9ba7ae}.wall{fill:#cbd3d7}.floor{fill:#e4e9eb}.mouth{fill:#56636c}.fluid{opacity:.72}.bore{fill:#b9c3c8}
+.blade{fill:#f6f8f8;stroke:#3a444c;stroke-width:.8;stroke-linejoin:round}
+.bead path{fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.air path{fill:none;stroke:#2662b0;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.air .hot{stroke:#dd8a1e}
+#dot{stroke:#fff;stroke-width:2.5}#tracer rect{fill:#1c2227}#tag{fill:#fff;font:600 14px Barlow,"Segoe UI",sans-serif}
+.lead0{stroke:#fff;stroke-width:3.4;fill:none;opacity:.8}.lead{stroke:#1c2227;stroke-width:.9;fill:none}.land{fill:#1c2227;stroke:#fff;stroke-width:1.2}
+.num{fill:#fff;stroke:#1c2227;stroke-width:1.2}.n{font:600 13px Barlow,"Segoe UI",sans-serif;fill:#1c2227}.name{font:600 16px Barlow,"Segoe UI",sans-serif;fill:#1c2227}
+.pin{cursor:default}.pin.on .num,.pin.on .land{fill:#c8241e;stroke:#c8241e}.pin.on .n{fill:#fff}.pin.on .lead{stroke:#c8241e;stroke-width:2}.pin.on .name{fill:#c8241e}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+button{font:600 15px Barlow,"Segoe UI",sans-serif;min-height:44px;padding:0 14px;border:1px solid #77828a;background:#fff;color:#1c2227;border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{background:#c8241e;border-color:#c8241e;color:#fff}#play{background:#1c2227;color:#fff;min-width:80px}
+button:focus-visible,input:focus-visible{outline:3px solid #2662b0;outline-offset:2px}
+#say{min-height:3em;margin:12px 0 0;font-size:18px;max-width:75ch}
+.why{background:#e8edef;margin:32px calc(50% - 50vw);padding:36px max(20px,calc(50vw - 600px))}
+.why>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px 56px}.why p{margin:0 0 12px;max-width:62ch}.why p#verdict{max-width:none;margin:0}
+label{font-weight:600;display:flex;justify-content:space-between}input[type=range]{width:100%;height:44px;accent-color:#c8241e;margin:0}
+dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:8px 0 14px}dt{font-size:14px;line-height:1.25}dd{margin:0;font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}dl div{display:flex;flex-direction:column;justify-content:space-between}
+#verdict{font-weight:600;margin:0;padding:10px 14px;background:#fff;color:#1c2227}#verdict[data-need=true]{background:#c8241e;color:#fff}
+ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px 32px}
+li{display:flex;gap:12px}li b{flex:none;width:28px;height:28px;border:1.3px solid #1c2227;border-radius:50%;display:grid;place-items:center;font-size:14px}li.on b{background:#c8241e;border-color:#c8241e;color:#fff}li strong,li span{display:block}li span{font-size:15px;line-height:1.4}
+.note{font-size:14px;margin:28px 0 0;max-width:95ch}
+@media(max-width:760px){.why>div{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body class="iso" data-theme="light"><main>
+<h1>Air cooled heat exchanger with split header</h1>
+<p class="lede">Forced draft, two tube passes. The near half is cut away along the centre line, so you can follow the fluid from nozzle to nozzle. Colour shows its temperature.</p>
+<div id="fig" class="iso-plate" style="padding:0;box-shadow:none;background:none"><!--SVG--></div>
+<div class="steps"><button type="button" id="play">Pause</button><!--STEPS--></div>
+<p id="say"></p>
+<section class="why"><div><div><h2>Why split the header?</h2>
+<p>Pass 1 runs hotter than pass 2, so its tubes grow longer. A one-piece header ties both passes together and that difference loads the tube joints and header welds.</p>
+<p>With two separate boxes, the upper one can slide relative to the lower one. API 661 calls for restraint relief such as a split header when the inlet of one pass is more than 110 °C (200 °F) hotter than the outlet of the adjacent pass.</p></div>
+<div><label for="temp">Inlet temperature <output id="tin" for="temp"></output></label><input type="range" id="temp" min="120" max="200" value="180">
+<dl><div><dt>Fluid in</dt><dd id="v-in"></dd></div><div><dt>Fluid out</dt><dd id="v-out"></dd></div><div><dt>Difference</dt><dd id="v-dt"></dd></div><div><dt>Tube growth mismatch</dt><dd id="v-grow"></dd></div></dl>
+<p id="verdict"></p></div></div></section>
+<h2>Major components</h2><ol><!--PARTS--></ol>
+<p class="note">Teaching drawing, not to scale: headers, tubes and fins are enlarged, and the tube rows are drawn in line so one cut shows them all (most real bundles are staggered). The temperatures come from a simple two-pass counter-crossflow model with an example duty: 12 kg/s of liquid at 2.4 kJ/kg·K, 100 kg/s of air at 35 °C and constant UA. Growth assumes 9 m carbon steel tubes at 12 × 10⁻⁶ per °C, with metal at the fluid temperature. Check the current API 661 / ISO 13706 text before using the 110 °C rule in a design.</p>
+</main><script type="module">/*LIVE*/</script></body></html>
