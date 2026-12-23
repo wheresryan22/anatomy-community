@@ -1,0 +1,30 @@
+{
+  "id": "foam-dart-blaster",
+  "title": "Foam dart blaster",
+  "author": "V10codes",
+  "prompt": "/anatomy explain how a nerf gun works",
+  "kind": "SVG",
+  "agent": "Claude Code",
+  "model": "Claude Opus 5.6",
+  "skill": {
+    "kit": "sha256:9d0ff76ab0c60dc2b56dbba8701ff1ee5220c91490bfc9b568deb57374f409de",
+    "commit": "1482e8469b0a9e0d8cc18ea2740a01423d29ae80"
+  },
+  "build": [
+    [
+      "src/build.mjs",
+      "--light"
+    ],
+    [
+      "src/build.mjs"
+    ]
+  ],
+  "license": "MIT",
+  "tags": [
+    "mechanism",
+    "cutaway",
+    "toy",
+    "physics"
+  ],
+  "created": "2026-12-23"
+}
